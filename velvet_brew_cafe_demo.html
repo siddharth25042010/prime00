@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Velvet Brew — coffee, comfort, and good company.">
+<title>Velvet Brew | Coffee & Café</title>
+<style>
+:root{--ink:#211914;--cream:#f6f0e7;--paper:#fffaf3;--brown:#6f4935;--muted:#82766b;--line:#e8ded1;--accent:#c68b58}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}a{color:inherit;text-decoration:none}button{font:inherit}.sans{font-family:Arial,Helvetica,sans-serif}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(246,240,231,.94);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.logo{font-size:24px;letter-spacing:2px;font-weight:bold}.logo span{color:var(--brown)}nav{display:flex;gap:30px;align-items:center;font:13px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.2px}nav a:hover{color:var(--accent)}.nav-cta,.btn{background:var(--ink);color:white;padding:13px 20px;border:1px solid var(--ink);cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{background:var(--brown);border-color:var(--brown)}
+.hero{min-height:620px;display:grid;grid-template-columns:1.02fr .98fr;padding:50px 7% 65px;gap:5%;align-items:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--brown)}h1{font-size:clamp(52px,6vw,82px);line-height:.98;font-weight:normal;margin:22px 0}h1 em{color:var(--brown)}.hero p{font:16px/1.8 Arial,sans-serif;color:var(--muted);max-width:450px}.hero-actions{display:flex;gap:13px;margin-top:30px;align-items:center}.btn-outline{padding:13px 20px;border:1px solid var(--brown);font:13px Arial,sans-serif;letter-spacing:.5px}.hero-photo{height:490px;position:relative;background:linear-gradient(135deg,#4a2e21,#a87952 55%,#d4b18a);overflow:hidden}.hero-photo:before{content:"";position:absolute;width:68%;height:78%;left:16%;top:12%;border-radius:48% 48% 8px 8px;background:linear-gradient(145deg,#f0d8b6,#a66b42 55%,#3b241b);box-shadow:0 25px 55px #21191466}.hero-photo:after{content:"VELVET BREW";position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff5e9;font:12px Arial,sans-serif;letter-spacing:5px}.photo-note{position:absolute;z-index:1;top:46%;left:50%;transform:translate(-50%,-50%);font-size:68px;color:#fff0d8}
+.strip{background:var(--ink);color:#f8eee1;padding:19px 7%;display:flex;justify-content:space-between;gap:20px;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+section{padding:88px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}.section-head h2{font-size:46px;font-weight:normal;margin:12px 0 0}.section-head p{font:14px/1.6 Arial,sans-serif;color:var(--muted);max-width:360px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.menu-card{background:var(--paper);border:1px solid var(--line);padding:0 0 22px}.menu-art{height:190px;display:grid;place-items:center;font-size:68px;background:linear-gradient(135deg,#d8b99a,#8d5e43)}.menu-card:nth-child(2) .menu-art{background:linear-gradient(135deg,#ead8bd,#ad8059)}.menu-card:nth-child(3) .menu-art{background:linear-gradient(135deg,#c7b49b,#6d5140)}.menu-info{padding:19px 20px 0}.menu-info h3{font-size:22px;font-weight:normal;margin:0 0 8px}.menu-info p{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:0}.price{font:14px Arial,sans-serif;color:var(--brown);margin-top:15px}
+.about{background:#e9dfd2;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.about-art{height:390px;background:linear-gradient(145deg,#3b271e,#936b4e);display:grid;place-items:center;color:#f4e5d1;font-size:90px}.about h2{font-size:48px;font-weight:normal;line-height:1.05;margin:15px 0}.about p{font:15px/1.9 Arial,sans-serif;color:#6e6258}.text-link{display:inline-block;margin-top:16px;border-bottom:1px solid var(--brown);padding-bottom:6px;font:12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.visit{background:var(--paper);text-align:center}.visit h2{font-size:48px;font-weight:normal;margin:14px 0}.visit p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}.visit-box{max-width:680px;margin:32px auto 0;padding:27px;border:1px solid var(--line);display:flex;justify-content:space-around;gap:20px;text-align:left}.visit-box strong{display:block;font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:8px}.visit-box span{font:14px Arial,sans-serif}
+footer{padding:28px 7%;background:var(--ink);color:#d9cbbb;display:flex;justify-content:space-between;gap:15px;font:12px Arial,sans-serif;letter-spacing:.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:14px 20px;font:13px Arial,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){header{padding:0 5%;height:68px}nav{gap:12px;font-size:10px}nav a:nth-child(2),nav a:nth-child(3){display:none}.nav-cta{padding:10px 12px}.hero{grid-template-columns:1fr;padding:48px 6%;gap:32px}.hero-photo{height:330px}.strip{flex-wrap:wrap;justify-content:center;text-align:center;font-size:9px}section{padding:65px 6%}.section-head{display:block}.section-head p{margin-top:12px}.menu-grid{grid-template-columns:1fr}.menu-art{height:170px}.about{grid-template-columns:1fr;gap:28px}.about-art{height:270px}.visit-box{flex-direction:column;text-align:center}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">VELVET <span>BREW.</span></a>
+  <nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a href="#visit">Visit</a><a class="nav-cta" href="#visit">Find Us</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A little pause in your day</div>
+    <h1>Good coffee.<br><em>Better</em> moments.</h1>
+    <p>Slow mornings, warm conversations, and coffee made with care. Find your favourite corner at Velvet Brew.</p>
+    <div class="hero-actions"><a class="btn sans" href="#menu">Explore Menu</a><a class="btn-outline sans" href="#about">Our Story ↗</a></div>
+  </div>
+  <div class="hero-photo" aria-label="Stylized coffee cup artwork"><div class="photo-note">☕</div></div>
+</section>
+<div class="strip"><span>Freshly brewed daily</span><span>✦</span><span>Made with care</span><span>✦</span><span>Your neighbourhood café</span></div>
+<section id="menu">
+  <div class="section-head"><div><div class="eyebrow">A few favourites</div><h2>From our menu</h2></div><p>Thoughtfully made drinks and little treats for your everyday coffee break.</p></div>
+  <div class="menu-grid">
+    <article class="menu-card"><div class="menu-art">☕</div><div class="menu-info"><h3>Velvet Cappuccino</h3><p>Rich espresso with silky steamed milk and a soft cocoa finish.</p><div class="price">₹180</div></div></article>
+    <article class="menu-card"><div class="menu-art">🧋</div><div class="menu-info"><h3>Brown Sugar Latte</h3><p>Espresso, creamy milk, and a hint of warm brown sugar.</p><div class="price">₹210</div></div></article>
+    <article class="menu-card"><div class="menu-art">🥐</div><div class="menu-info"><h3>Butter Croissant</h3><p>Golden, flaky layers baked for a buttery little moment.</p><div class="price">₹150</div></div></article>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="about-art">✧</div>
+  <div><div class="eyebrow">More than a coffee stop</div><h2>A cosy place<br>to feel at home.</h2><p>At Velvet Brew, we believe the best moments are often the simplest: a fresh cup, a familiar face, and a little time to yourself. Drop by, settle in, and make this your spot.</p><a class="text-link" href="#visit">Come say hello ↗</a></div>
+</section>
+<section class="visit" id="visit">
+  <div class="eyebrow">We saved you a seat</div><h2>Meet you over coffee?</h2><p>Visit us for your next catch-up, study break, or quiet coffee moment.</p>
+  <div class="visit-box"><div><strong>Find us</strong><span>12, Coffee Lane, Your City</span></div><div><strong>Opening hours</strong><span>Mon – Sun · 9 AM – 10 PM</span></div><div><strong>Get in touch</strong><span>hello@velvetbrew.example</span></div></div>
+  <p style="margin-top:25px"><button class="btn sans" onclick="showToast()">Enquire about a visit</button></p>
+</section>
+</main>
+<footer><span>© 2026 VELVET BREW. DEMO WEBSITE.</span><span>Made for coffee & good company.</span></footer>
+<div class="toast" id="toast">This is a demo button — add the café's contact details to activate it.</div>
+<script>
+let toastTimer;
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+</script>
+</body>
+</html>
